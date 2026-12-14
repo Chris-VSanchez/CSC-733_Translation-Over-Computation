@@ -1,0 +1,224 @@
+{
+ "accuracy": {
+  "codex_cot_gsm8k": {
+   "label": "CoT (Codex)",
+   "dataset": "GSM8K",
+   "n": 1319,
+   "acc": 0.656,
+   "lo": 0.6299,
+   "hi": 0.6812,
+   "source": "Gao et al. 2023, PAL Table 1"
+  },
+  "codex_pal_gsm8k": {
+   "label": "PAL (Codex)",
+   "dataset": "GSM8K",
+   "n": 1319,
+   "acc": 0.72,
+   "lo": 0.6952,
+   "hi": 0.7436,
+   "source": "Gao et al. 2023, PAL Table 1"
+  },
+  "codex_decl_gsm8k": {
+   "label": "Declarative + SymPy (Codex)",
+   "dataset": "GSM8K",
+   "n": 1319,
+   "acc": 0.694,
+   "lo": 0.6686,
+   "hi": 0.7183,
+   "source": "He-Yueya et al. 2023 (mean of 3 runs, sd 0.65)"
+  },
+  "codex_cot_hard": {
+   "label": "CoT (Codex)",
+   "dataset": "GSM-Hard",
+   "n": 1319,
+   "acc": 0.231,
+   "lo": 0.2091,
+   "hi": 0.2545,
+   "source": "Gao et al. 2023, PAL Table 1"
+  },
+  "codex_pal_hard": {
+   "label": "PAL (Codex)",
+   "dataset": "GSM-Hard",
+   "n": 1319,
+   "acc": 0.612,
+   "lo": 0.5854,
+   "hi": 0.6379,
+   "source": "Gao et al. 2023, PAL Table 1"
+  },
+  "codex_decl_algebra": {
+   "label": "Declarative + SymPy (Codex)",
+   "dataset": "ALGEBRA",
+   "n": 222,
+   "acc": 0.763,
+   "lo": 0.7029,
+   "hi": 0.8142,
+   "source": "He-Yueya et al. 2023 (sd 0.93)"
+  },
+  "gpt4_cot_gsm8k": {
+   "label": "CoT (GPT-4)",
+   "dataset": "GSM8K",
+   "n": 1319,
+   "acc": 0.92,
+   "lo": 0.9041,
+   "hi": 0.9335,
+   "source": "Gou et al. 2024, ToRA Table 2"
+  },
+  "gpt4_pal_gsm8k": {
+   "label": "PAL (GPT-4)",
+   "dataset": "GSM8K",
+   "n": 1319,
+   "acc": 0.942,
+   "lo": 0.9281,
+   "hi": 0.9534,
+   "source": "Gou et al. 2024, ToRA Table 2"
+  },
+  "gpt4_cot_math": {
+   "label": "CoT (GPT-4)",
+   "dataset": "MATH",
+   "n": 5000,
+   "acc": 0.425,
+   "lo": 0.4114,
+   "hi": 0.4388,
+   "source": "Gou et al. 2024, ToRA Table 2"
+  },
+  "gpt4_pal_math": {
+   "label": "PAL (GPT-4)",
+   "dataset": "MATH",
+   "n": 5000,
+   "acc": 0.518,
+   "lo": 0.5041,
+   "hi": 0.5318,
+   "source": "Gou et al. 2024, ToRA Table 2"
+  },
+  "tora70_gsm8k": {
+   "label": "ToRA-70B",
+   "dataset": "GSM8K",
+   "n": 1319,
+   "acc": 0.843,
+   "lo": 0.8224,
+   "hi": 0.8616,
+   "source": "Gou et al. 2024"
+  },
+  "toracode34_gsm8k": {
+   "label": "ToRA-Code-34B",
+   "dataset": "GSM8K",
+   "n": 1319,
+   "acc": 0.807,
+   "lo": 0.7848,
+   "hi": 0.8274,
+   "source": "Gou et al. 2024"
+  },
+  "toracode7_gsm8k": {
+   "label": "ToRA-Code-7B",
+   "dataset": "GSM8K",
+   "n": 1319,
+   "acc": 0.726,
+   "lo": 0.7013,
+   "hi": 0.7494,
+   "source": "Gou et al. 2024"
+  },
+  "tora70_math": {
+   "label": "ToRA-70B",
+   "dataset": "MATH",
+   "n": 5000,
+   "acc": 0.497,
+   "lo": 0.4831,
+   "hi": 0.5109,
+   "source": "Gou et al. 2024"
+  },
+  "toracode34_math": {
+   "label": "ToRA-Code-34B",
+   "dataset": "MATH",
+   "n": 5000,
+   "acc": 0.508,
+   "lo": 0.4941,
+   "hi": 0.5218,
+   "source": "Gou et al. 2024"
+  }
+ },
+ "tests": [
+  {
+   "a": "codex_pal_gsm8k",
+   "b": "codex_cot_gsm8k",
+   "question": "Does computing in Python beat computing in the LLM? (Codex, GSM8K)",
+   "diff": 0.064,
+   "z": 3.55,
+   "p": 0.00038898470474562345,
+   "h": 0.138,
+   "p_holm": 0.0015559388189824938
+  },
+  {
+   "a": "codex_decl_gsm8k",
+   "b": "codex_cot_gsm8k",
+   "question": "Does TOC's core (equations + SymPy) beat CoT? (Codex, GSM8K)",
+   "diff": 0.038,
+   "z": 2.08,
+   "p": 0.037203957200698086,
+   "h": 0.081,
+   "p_holm": 0.07742058497105372
+  },
+  {
+   "a": "codex_decl_gsm8k",
+   "b": "codex_pal_gsm8k",
+   "question": "TOC core vs PAL (Codex, GSM8K)",
+   "diff": -0.026,
+   "z": -1.47,
+   "p": 0.14236951564295647,
+   "h": -0.057,
+   "p_holm": 0.14236951564295647
+  },
+  {
+   "a": "codex_pal_hard",
+   "b": "codex_cot_hard",
+   "question": "PAL vs CoT on large numbers (Codex, GSM-Hard)",
+   "diff": 0.381,
+   "z": 19.81,
+   "p": 2.2345977897097374e-87,
+   "h": 0.794,
+   "p_holm": 1.5642184527968162e-86
+  },
+  {
+   "a": "gpt4_pal_gsm8k",
+   "b": "gpt4_cot_gsm8k",
+   "question": "Does the tool gain survive a stronger model? (GPT-4, GSM8K)",
+   "diff": 0.022,
+   "z": 2.23,
+   "p": 0.02580686165701791,
+   "h": 0.087,
+   "p_holm": 0.07742058497105372
+  },
+  {
+   "a": "gpt4_pal_math",
+   "b": "gpt4_cot_math",
+   "question": "Tool gain on harder math (GPT-4, MATH)",
+   "diff": 0.093,
+   "z": 9.32,
+   "p": 1.2178634770074692e-20,
+   "h": 0.187,
+   "p_holm": 7.307180862044815e-20
+  },
+  {
+   "a": "tora70_gsm8k",
+   "b": "codex_pal_gsm8k",
+   "question": "ToRA-70B vs PAL-Codex (GSM8K; different models)",
+   "diff": 0.123,
+   "z": 7.64,
+   "p": 2.105287203890651e-14,
+   "h": 0.3,
+   "p_holm": 1.0526436019453254e-13
+  }
+ ],
+ "power": {
+  "detect_2.6pts_at_70pct": 4810,
+  "detect_5pts_at_70pct": 1330,
+  "detect_2pts_at_93pct": 2486
+ },
+ "gsmhard_drop": {
+  "cot": -0.425,
+  "pal": -0.108
+ },
+ "projection": {
+  "toc_gsmhard_projected": 0.586,
+  "method": "Declarative+SymPy GSM8K accuracy + PAL's GSM8K->GSM-Hard change (Codex)"
+ }
+}

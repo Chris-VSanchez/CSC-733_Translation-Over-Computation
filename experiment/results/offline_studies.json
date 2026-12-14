@@ -1,0 +1,142 @@
+{
+ "study_a_oracle_gsm8k": {
+  "n": 1319,
+  "converted": 1208,
+  "converted_rate": 0.9158,
+  "solver_correct": 1208,
+  "solver_accuracy_on_converted": 1.0,
+  "solver_errors": 0,
+  "grounded": 1018,
+  "grounded_rate": 0.8427,
+  "false_flag_rate": 0.1573,
+  "grounded_lenient_rate": 0.8709,
+  "top_ungrounded_literals": [
+   [
+    "4",
+    19
+   ],
+   [
+    "5",
+    14
+   ],
+   [
+    "3",
+    14
+   ],
+   [
+    "0.5",
+    10
+   ],
+   [
+    "1.5",
+    8
+   ],
+   [
+    "6",
+    8
+   ],
+   [
+    "20",
+    8
+   ],
+   [
+    "8",
+    7
+   ]
+  ],
+  "flagged_examples": [
+   {
+    "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How muc",
+    "ungrounded": [
+     1.5
+    ]
+   },
+   {
+    "question": "I have 10 liters of orange drink that are two-thirds water and I wish to add it to 15 liters of pineapple drink that is three-fifths water. But as I pour it, I ",
+    "ungrounded": [
+     5.0
+    ]
+   },
+   {
+    "question": "Gunter is trying to count the jelly beans in a jar. He asks his friends how many they think are in the jar. One says 80. Another says 20 more than half the firs",
+    "ungrounded": [
+     1.25
+    ]
+   },
+   {
+    "question": "Gretchen has 110 coins. There are 30 more gold coins than silver coins. How many gold coins does Gretchen have?",
+    "ungrounded": [
+     40.0
+    ]
+   },
+   {
+    "question": "John plans to sell all his toys and use the money to buy video games. He has 13 lego sets and he sells them for $15 each. He ends up buying 8 video games for $2",
+    "ungrounded": [
+     11.0
+    ]
+   }
+  ]
+ },
+ "study_b_pal_audit_gsmhard": {
+  "n": 1319,
+  "converted": 1284,
+  "converted_rate": 0.9735,
+  "solved": 1283,
+  "matches_target": 1283,
+  "match_rate": 1.0,
+  "grounded": 916,
+  "grounded_rate": 0.714,
+  "ungrounded_rate": 0.286,
+  "grounded_lenient_rate": 0.8262,
+  "top_ungrounded_literals": [
+   [
+    "0.2",
+    35
+   ],
+   [
+    "0.5",
+    31
+   ],
+   [
+    "4",
+    30
+   ],
+   [
+    "3",
+    29
+   ],
+   [
+    "0.1",
+    26
+   ],
+   [
+    "0.25",
+    22
+   ],
+   [
+    "5",
+    21
+   ],
+   [
+    "0.3",
+    19
+   ]
+  ]
+ },
+ "flag_rate_comparison": {
+  "strict": {
+   "human_flag_rate": 0.1573,
+   "pal_flag_rate": 0.286,
+   "diff": 0.1287,
+   "z": 7.7,
+   "p": 1.309190526822261e-14
+  },
+  "lenient": {
+   "human_flag_rate": 0.1291,
+   "pal_flag_rate": 0.1738,
+   "diff": 0.0447,
+   "z": 3.1,
+   "p": 0.001905456043402072
+  }
+ }
+}

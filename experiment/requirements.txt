@@ -1,0 +1,7 @@
+anthropic>=2.0
+sympy>=1.13
+numpy>=1.26
+scipy>=1.11
+statsmodels>=0.14
+pytest>=8
+pandas>=2.0
