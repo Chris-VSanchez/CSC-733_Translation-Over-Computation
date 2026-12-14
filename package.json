@@ -1,0 +1,21 @@
+{
+  "name": "csc-733_translation-over-computation",
+  "version": "1.0.0",
+  "description": "Routing mathematical evaluation from LLMs to natural mathematical solvers.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chris-VSanchez/CSC-733_Translation-Over-Computation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Chris-VSanchez/CSC-733_Translation-Over-Computation/issues"
+  },
+  "homepage": "https://github.com/Chris-VSanchez/CSC-733_Translation-Over-Computation#readme"
+}

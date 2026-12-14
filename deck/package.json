@@ -18,5 +18,10 @@
     "playwright-core": "^1.48.0",
     "pptxgenjs": "^3.12.0",
     "vite": "^6.0.0"
-  }
+  },
+  "description": "",
+  "main": "vite.config.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
