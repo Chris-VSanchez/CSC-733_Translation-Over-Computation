@@ -1,14 +1,3 @@
-"""Provenance guard: evidence that the number came from the solver, not from the LLM.
-
-Three checks, each recorded separately so you can report them:
-  grounded     every numeric literal in the equations appears in the question
-               (after normalizing number words), or is an allowed constant.
-               An ungrounded literal is usually an intermediate result the LLM
-               computed itself, which is exactly what this project forbids.
-  no_leak      the solver's final value is not written as a literal anywhere in
-               the equations (unless the question itself contains that number).
-  solver_used  the value came back from the solver call (set by the pipeline).
-"""
 import re
 
 from .solvers import NUM_LIT_RE
@@ -48,7 +37,6 @@ def literals_in_equations(equations):
 
 
 def trivially_derived(qnums):
-    """Numbers one trivial step away from the question: 20% -> 0.2, 'a fourth' -> 0.25, 1 - 20% -> 0.8."""
     out = set()
     for x in qnums:
         out |= {x / 100, 1 - x / 100, 1 + x / 100, x * 100}
@@ -58,7 +46,6 @@ def trivially_derived(qnums):
 
 
 def check(question, equations, value=None, lenient=False):
-    """lenient=True also accepts trivially derived numbers (see trivially_derived)."""
     qnums = numbers_in_question(question)
     allowed = qnums | {float(c) for c in ALLOWED_CONSTANTS}
     if lenient:

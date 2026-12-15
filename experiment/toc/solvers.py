@@ -1,9 +1,3 @@
-"""The 'natural mathematical solvers'. The LLM never sees these; they only see equations.
-
-Backends:
-  sympy    - local, free, exact rational arithmetic (default)
-  wolfram  - Wolfram|Alpha Short Answers API (needs WOLFRAM_APPID)
-"""
 import os
 import re
 import urllib.parse

@@ -1,4 +1,3 @@
-"""Answer parsing and scoring, shared by every method so no method gets a softer grader."""
 import json
 import math
 import re
@@ -23,7 +22,6 @@ def to_number(text):
 
 
 def answer_from_text(text):
-    """Prefer an explicit 'Answer: n' line; otherwise the last number in the reply."""
     if not text:
         return None
     m = re.findall(r"Answer\s*[:=]\s*([^\n]+)", text, flags=re.I)
@@ -35,12 +33,10 @@ def answer_from_text(text):
 
 
 def gold_gsm8k(answer_field):
-    """GSM8K answers end with '#### 72'."""
     return to_number(answer_field.split("####")[-1])
 
 
 def gsm8k_steps(answer_field):
-    """Number of calculator annotations <<...>> = number of arithmetic steps in the reference."""
     return max(1, answer_field.count("<<"))
 
 

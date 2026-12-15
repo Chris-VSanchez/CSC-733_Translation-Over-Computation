@@ -1,10 +1,3 @@
-"""LLM backends. Every call returns the same record shape so methods stay backend-agnostic.
-
-  anthropic  Claude via the official Anthropic SDK (credentials: `ant auth login` or ANTHROPIC_API_KEY)
-  ollama     a local open model through Ollama's own REST API (http://localhost:11434)
-  mock       no network; fakes replies from the gold answer. ONLY for testing the plumbing.
-             Mock results are meaningless and must never go in your slides.
-"""
 import json
 import os
 import random
@@ -20,7 +13,7 @@ class LLMResult(dict):
 
 class AnthropicLLM:
     def __init__(self, model, effort="low", thinking="default", max_tokens=8000):
-        import anthropic  # imported lazily so the mock backend needs no SDK
+        import anthropic
 
         self.anthropic = anthropic
         self.client = anthropic.Anthropic(max_retries=4)
@@ -30,15 +23,11 @@ class AnthropicLLM:
         self.max_tokens = max_tokens
 
     def __call__(self, system, messages):
-        # cache_control: the system prompt + 4 examples are identical on every call of a method,
-        # so automatic prompt caching makes repeat input much cheaper (silently skipped if the
-        # prefix is below the model's minimum cacheable length).
         kwargs = dict(model=self.model, max_tokens=self.max_tokens, system=system, messages=messages,
                       cache_control={"type": "ephemeral"})
         if self.effort:
             kwargs["output_config"] = {"effort": self.effort}
         if self.thinking == "off":
-            # Accepted on e.g. claude-haiku-5-5 at effort <= high; claude-opus-5-5 rejects it (400).
             kwargs["thinking"] = {"type": "disabled"}
         t0 = time.time()
         try:
@@ -59,7 +48,7 @@ class AnthropicLLM:
             input_tokens=u.input_tokens + (u.cache_read_input_tokens or 0) + (u.cache_creation_input_tokens or 0),
             output_tokens=r.usage.output_tokens,
             latency_s=time.time() - t0,
-            stop_reason=r.stop_reason,  # "refusal" is recorded and scored as a failure
+            stop_reason=r.stop_reason,
             error=None,
         )
 
@@ -98,8 +87,6 @@ class OllamaLLM:
 
 
 class MockLLM:
-    """Plumbing test only. Looks up the gold answer and is 'right' with a per-method probability."""
-
     P = {"direct": 0.70, "cot": 0.85, "pal": 0.88, "toc": 0.90}
 
     def __init__(self, gold_lookup, seed=0):

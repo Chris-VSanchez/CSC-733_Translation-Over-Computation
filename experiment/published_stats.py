@@ -1,17 +1,3 @@
-"""Statistics computed from PUBLISHED accuracies (no model calls).
-
-  python published_stats.py      # writes results/published_stats.json (+ deck copy)
-
-Only reported accuracies are public, not per-problem predictions, so paired tests
-(McNemar) are impossible here. We use what is valid for two accuracies measured on
-the same test set by different runs:
-  - 95% Wilson interval for each accuracy
-  - two-proportion z-test (unpaired; conservative when the real data are paired)
-  - Cohen's h effect size
-  - Holm correction across the family of comparisons
-  - power analysis: problems needed to detect a gap with 80% power
-Every source number is listed in SOURCES with its paper. Check them against the PDFs.
-"""
 import json
 import math
 import os

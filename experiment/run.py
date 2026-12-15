@@ -1,13 +1,3 @@
-"""Run the experiments.
-
-  python run.py download
-  python run.py smoke  --backend anthropic --model claude-haiku-5-5
-  python run.py eval   --backend anthropic --model claude-haiku-5-5 --dataset gsm8k \
-                       --methods cot pal toc --runs 3 --workers 8
-
-Results are appended to results/raw/<dataset>/<model>/<method>/run<k>.jsonl.
-Re-running the same command resumes: finished problem ids are skipped.
-"""
 import argparse
 import concurrent.futures as cf
 import json

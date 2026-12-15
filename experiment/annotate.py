@@ -1,20 +1,3 @@
-"""Sample wrong answers into a CSV that YOU label by hand (the error taxonomy).
-
-  python annotate.py --dataset gsm8k --model claude-haiku-5-5 --per-method 40
-
-Open results/annotations/errors_<dataset>_<model>.csv in Excel/Sheets, fill the
-'category' column with ONE code per row, save as CSV (same name), then re-run analyze.py.
-
-Codebook (keep it fixed for every method):
-  arithmetic      right setup, wrong calculation
-  misread         misunderstood the question / wrong quantity / wrong relation
-  missing_step    skipped part of the problem
-  bad_translation TOC/PAL output unusable (bad JSON, bad code, unsolvable equations)
-  ungrounded      TOC wrote a number that is not in the question (pre-computed)
-  format          answer was right but extraction failed (units, rounding)
-  gold_error      the dataset's answer is wrong (common in GSM-Hard)
-  other           anything else (explain in notes)
-"""
 import argparse
 import csv
 import json
