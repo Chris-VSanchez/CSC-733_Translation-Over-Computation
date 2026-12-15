@@ -1,3 +1,4 @@
+"""The four methods. Each returns a flat dict that run.py writes as one JSONL line."""
 import os
 import subprocess
 import sys

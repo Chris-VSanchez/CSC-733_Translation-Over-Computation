@@ -1,3 +1,16 @@
+"""Turn raw run files into statistics, CSV tables, and the deck's results.json.
+
+  python analyze.py                       # reads results/raw, writes results/summary/*
+  python analyze.py --deck ../deck/src/results.json --primary-model claude-haiku-5-5
+
+Statistics (all paired, because every method answers the same problems):
+  accuracy             mean over runs, plus a 95% Wilson interval on run 1
+  Cochran's Q          omnibus: do the methods differ at all? (run 1)
+  McNemar exact        pairwise: TOC vs each baseline, PAL vs CoT, Holm-corrected (run 1)
+  paired bootstrap     95% CI on the accuracy difference (10,000 resamples, run 1)
+  consistency          share of problems that get the same answer in every run
+  logistic regression  correct ~ method * steps  (does TOC's advantage grow with problem length?)
+"""
 import argparse
 import csv
 import datetime as dt

@@ -1,3 +1,23 @@
+"""Two studies that need NO language model and NO API key. Results are real and reproducible.
+
+  python offline_studies.py            # writes results/offline_studies.json (+ deck copy)
+
+Study A: oracle translations (GSM8K test, 1,319 problems)
+  Every GSM8K reference solution marks each calculation as <<expr=result>>. We turn those
+  into a TOC equation system (intermediate results become variables) and run it through the
+  real TOC solver and provenance verifier. This measures the pipeline itself when the
+  translation is perfect:
+    - solver accuracy  = the ceiling on TOC accuracy if translation were flawless
+    - grounded rate    = how often a correct, human-written translation passes the verifier
+                         (1 - grounded rate = the verifier's false-flag rate)
+
+Study B: provenance audit of PAL programs (GSM-Hard, 1,319 Codex-written programs)
+  The GSM-Hard release (Gao et al., 2023) ships the Python program PAL/Codex wrote for each
+  problem. Straight-line programs are already equation systems (x = expr), so we solve them
+  with SymPy and run the same verifier against the question text:
+    - how many programs hard-code a number that is not in the question
+    - how often the program's answer matches the dataset target
+"""
 import ast
 import json
 import os

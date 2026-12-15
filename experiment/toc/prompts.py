@@ -1,3 +1,11 @@
+"""Prompts for every method.
+
+Fair-comparison rule: every method sees the SAME four worked examples
+(written for this project, not copied from any paper), only rendered in
+that method's own output format. If you change an example, change it for
+all methods at once, and never tune prompts on the GSM8K *test* split.
+"""
+
 EXEMPLARS = [
     {
         "question": "A bakery makes 48 muffins in the morning and 36 in the afternoon. "

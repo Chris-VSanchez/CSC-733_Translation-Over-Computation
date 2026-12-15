@@ -42,11 +42,14 @@ def load(dataset):
         return [{"id": f"gsm8k-{i}", "question": r["question"], "gold": extract.gold_gsm8k(r["answer"]),
                  "steps": extract.gsm8k_steps(r["answer"])} for i, r in enumerate(rows)]
     if dataset == "gsm8k_dev":
+        # 200 TRAIN problems for prompt debugging. Never tune on the test split.
         rows = _read("gsm8k_train.jsonl")[:200]
         return [{"id": f"dev-{i}", "question": r["question"], "gold": extract.gold_gsm8k(r["answer"]),
                  "steps": extract.gsm8k_steps(r["answer"])} for i, r in enumerate(rows)]
     if dataset == "gsmhard":
         rows = _read("gsmhard.jsonl")
+        # GSM-Hard is GSM8K test with bigger numbers, in a different order. The original
+        # question is the docstring of each PAL program, which we use to recover step counts.
         steps = {r["question"].strip(): extract.gsm8k_steps(r["answer"]) for r in _read("gsm8k_test.jsonl")}
 
         def original(code):
